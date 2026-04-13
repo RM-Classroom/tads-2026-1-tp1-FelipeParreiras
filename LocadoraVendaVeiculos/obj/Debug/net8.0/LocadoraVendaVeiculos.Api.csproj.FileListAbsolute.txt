@@ -1,0 +1,8 @@
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.csproj.AssemblyReference.cache
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.GeneratedMSBuildEditorConfig.editorconfig
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.AssemblyInfoInputs.cache
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.AssemblyInfo.cs
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.csproj.CoreCompileInputs.cache
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.MvcApplicationPartsAssemblyInfo.cs
+C:\.dev\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net8.0\LocadoraVendaVeiculos.Api.MvcApplicationPartsAssemblyInfo.cache
