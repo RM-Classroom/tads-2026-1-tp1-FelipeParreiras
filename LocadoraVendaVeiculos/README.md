@@ -13,17 +13,20 @@ Esta entrega atende à **Etapa 1 - Modelagem do Banco de Dados**, contemplando:
 - classe `ApplicationContext` configurada para SQL Server Express;
 - Swagger configurado.
 
+## Atualização aplicada
+
+O projeto foi atualizado para **.NET 10** com os pacotes compatíveis da linha atual:
+
+- `TargetFramework`: `net10.0`
+- `Microsoft.EntityFrameworkCore.SqlServer`: `10.0.5`
+- `Microsoft.EntityFrameworkCore.Tools`: `10.0.5`
+- `Swashbuckle.AspNetCore`: `10.1.7`
+
 ## Requisitos
 
-- .NET SDK 8.0 ou superior
+- .NET 10 SDK
 - SQL Server Express
-- ferramenta do EF Core
-
-## Pacotes já referenciados no projeto
-
-- Microsoft.EntityFrameworkCore.SqlServer
-- Microsoft.EntityFrameworkCore.Tools
-- Swashbuckle.AspNetCore
+- ferramenta `dotnet-ef` na versão 10.0.5
 
 ## Como executar
 
@@ -31,13 +34,20 @@ Esta entrega atende à **Etapa 1 - Modelagem do Banco de Dados**, contemplando:
 2. No terminal, dentro da pasta do projeto, execute:
 
 ```bash
-dotnet restore
-dotnet ef migrations add InitialCreate
-dotnet ef database update
-dotnet run
+dotnet restore .\LocadoraVendaVeiculos.Api.csproj
+dotnet build .\LocadoraVendaVeiculos.Api.csproj
+dotnet ef migrations add InitialCreate --project .\LocadoraVendaVeiculos.Api.csproj
+dotnet ef database update --project .\LocadoraVendaVeiculos.Api.csproj
+dotnet run --project .\LocadoraVendaVeiculos.Api.csproj
 ```
 
-3. Abra o Swagger:
+3. Se o `dotnet-ef` não estiver alinhado, atualize com:
+
+```bash
+dotnet tool update --global dotnet-ef --version 10.0.5
+```
+
+4. Abra o Swagger:
 
 - `https://localhost:7169/swagger`
 - ou `http://localhost:5191/swagger`
@@ -89,4 +99,4 @@ dotnet run
 
 ## Observação
 
-Neste ambiente eu não consegui executar o `dotnet build` porque o SDK do .NET não está instalado no container. O projeto foi montado para uso direto no Visual Studio ou VS Code com .NET SDK instalado.
+Neste ambiente eu não consegui executar o `dotnet build` porque o SDK do .NET não está instalado no container. A atualização foi feita diretamente nos arquivos do projeto.

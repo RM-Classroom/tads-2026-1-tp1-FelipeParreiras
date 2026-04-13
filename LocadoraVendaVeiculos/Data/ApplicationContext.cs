@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using LocadoraVendaVeiculos.Api.Models;
 
-namespace LocadoraVendaVeiculos.Api.Data;
+namespace LocadoraVendaVeiculos.Data;
 
 public class ApplicationContext : DbContext
 {
