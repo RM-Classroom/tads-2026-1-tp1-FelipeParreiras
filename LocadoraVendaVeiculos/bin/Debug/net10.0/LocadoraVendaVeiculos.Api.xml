@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LocadoraVendaVeiculos.Api</name>
+    </assembly>
+    <members>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.AlugueisController.GetAll">
+            <summary>
+            Lista todos os aluguéis cadastrados.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.AlugueisController.GetById(System.Int32)">
+            <summary>
+            Busca um aluguel pelo identificador.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.AlugueisController.Create(LocadoraVendaVeiculos.Api.DTOs.Alugueis.AluguelRequestDto)">
+            <summary>
+            Cadastra um novo aluguel e calcula automaticamente o valor total.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.AlugueisController.Update(System.Int32,LocadoraVendaVeiculos.Api.DTOs.Alugueis.AluguelRequestDto)">
+            <summary>
+            Atualiza um aluguel existente, recalculando o valor total e a disponibilidade do veículo.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.AlugueisController.Delete(System.Int32)">
+            <summary>
+            Remove um aluguel e atualiza a disponibilidade do veículo associado.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.ClientesController.GetAll">
+            <summary>
+            Lista todos os clientes cadastrados.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.ClientesController.GetById(System.Int32)">
+            <summary>
+            Busca um cliente pelo identificador.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.ClientesController.Create(LocadoraVendaVeiculos.Api.DTOs.Clientes.ClienteRequestDto)">
+            <summary>
+            Cadastra um novo cliente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.ClientesController.Update(System.Int32,LocadoraVendaVeiculos.Api.DTOs.Clientes.ClienteRequestDto)">
+            <summary>
+            Atualiza um cliente existente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.ClientesController.Delete(System.Int32)">
+            <summary>
+            Remove um cliente sem vínculos com aluguéis ou vendas.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FabricantesController.GetAll">
+            <summary>
+            Lista todos os fabricantes cadastrados.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FabricantesController.GetById(System.Int32)">
+            <summary>
+            Busca um fabricante pelo identificador.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FabricantesController.Create(LocadoraVendaVeiculos.Api.DTOs.Fabricantes.FabricanteRequestDto)">
+            <summary>
+            Cadastra um novo fabricante.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FabricantesController.Update(System.Int32,LocadoraVendaVeiculos.Api.DTOs.Fabricantes.FabricanteRequestDto)">
+            <summary>
+            Atualiza um fabricante existente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FabricantesController.Delete(System.Int32)">
+            <summary>
+            Remove um fabricante sem veículos vinculados.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FiltrosController.GetVeiculosPorFabricante(System.String)">
+            <summary>
+            Filtro 1 - INNER JOIN entre Veículos e Fabricantes.
+            Retorna veículos por fabricante.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FiltrosController.GetAlugueisAtivosPorCliente(System.String)">
+            <summary>
+            Filtro 2 - INNER JOIN entre Aluguéis, Clientes e Veículos.
+            Retorna aluguéis ativos por cliente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FiltrosController.GetVeiculosDisponiveisSemVenda">
+            <summary>
+            Filtro 3 - LEFT JOIN entre Veículos, Fabricantes e Vendas.
+            Retorna veículos disponíveis para venda e sem registro de venda.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FiltrosController.GetClientesResumoTransacoes">
+            <summary>
+            Filtro 4 - LEFT JOIN entre Clientes, Aluguéis e Vendas.
+            Retorna resumo de transações por cliente, incluindo clientes sem movimentação.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.FiltrosController.GetFaturamentoPorFabricante">
+            <summary>
+            Filtro 5 - LEFT JOIN entre Fabricantes, Veículos e Vendas.
+            Retorna o faturamento total por fabricante, inclusive quando não houver vendas.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VeiculosController.GetAll">
+            <summary>
+            Lista todos os veículos cadastrados.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VeiculosController.GetById(System.Int32)">
+            <summary>
+            Busca um veículo pelo identificador.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VeiculosController.Create(LocadoraVendaVeiculos.Api.DTOs.Veiculos.VeiculoRequestDto)">
+            <summary>
+            Cadastra um novo veículo.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VeiculosController.Update(System.Int32,LocadoraVendaVeiculos.Api.DTOs.Veiculos.VeiculoRequestDto)">
+            <summary>
+            Atualiza um veículo existente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VeiculosController.Delete(System.Int32)">
+            <summary>
+            Remove um veículo sem vínculos com aluguéis ou vendas.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VendasController.GetAll">
+            <summary>
+            Lista todas as vendas cadastradas.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VendasController.GetById(System.Int32)">
+            <summary>
+            Busca uma venda pelo identificador.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VendasController.Create(LocadoraVendaVeiculos.Api.DTOs.Vendas.VendaRequestDto)">
+            <summary>
+            Cadastra uma nova venda e atualiza a disponibilidade do veículo.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VendasController.Update(System.Int32,LocadoraVendaVeiculos.Api.DTOs.Vendas.VendaRequestDto)">
+            <summary>
+            Atualiza uma venda existente.
+            </summary>
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Controllers.VendasController.Delete(System.Int32)">
+            <summary>
+            Remove uma venda e restaura a disponibilidade do veículo quando aplicável.
+            </summary>
+        </member>
+        <member name="T:LocadoraVendaVeiculos.Api.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LocadoraVendaVeiculos.Api.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

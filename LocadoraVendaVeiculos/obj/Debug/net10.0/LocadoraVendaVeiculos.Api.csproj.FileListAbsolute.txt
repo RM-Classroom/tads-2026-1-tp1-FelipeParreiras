@@ -159,3 +159,5 @@ C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net10.0\
 C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net10.0\LocadoraVendaVeiculos.Api.pdb
 C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net10.0\LocadoraVendaVeiculos.Api.genruntimeconfig.cache
 C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net10.0\ref\LocadoraVendaVeiculos.Api.dll
+C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\bin\Debug\net10.0\LocadoraVendaVeiculos.Api.xml
+C:\dev_\tads-2026-1-tp1-FelipeParreiras\LocadoraVendaVeiculos\obj\Debug\net10.0\LocadoraVendaVeiculos.Api.xml
