@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LocadoraVendaVeiculos.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a04627457674d88de060570802a2efb9a44aac61")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c565864d63257e1ceb5e6ecb09b3db5a8a41b1b2")]
 [assembly: System.Reflection.AssemblyProductAttribute("LocadoraVendaVeiculos.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LocadoraVendaVeiculos.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

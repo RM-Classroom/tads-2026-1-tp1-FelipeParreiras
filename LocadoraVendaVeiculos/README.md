@@ -4,7 +4,7 @@ Projeto acadêmico em ASP.NET Core com Entity Framework Core, SQL Server Express
 
 ## Escopo desta entrega
 
-Esta versão atende à **Etapa 2 - Implementação do Backend**, contemplando:
+Esta versão atende a **Etapa 2 - Implementação do Backend** e a **Etapa 3 - Testes e Documentação**, contemplando:
 
 - API RESTful em ASP.NET Core;
 - integração com SQL Server Express via Entity Framework Core;
@@ -14,7 +14,9 @@ Esta versão atende à **Etapa 2 - Implementação do Backend**, contemplando:
 - tratamento global de exceções com `ProblemDetails`;
 - respostas de erro padronizadas;
 - 5 filtros com joins, utilizando **INNER JOIN** e **LEFT JOIN**;
-- Swagger configurado para testes.
+- Swagger configurado para testes;
+- documentação de endpoints com comentários XML e códigos de resposta;
+- testes automatizados de integração com evidências registradas.
 
 ## Tecnologias utilizadas
 
@@ -157,6 +159,82 @@ Parâmetro opcional:
 ### 5. `GET /api/filtros/faturamento-por-fabricante`
 **Join utilizado:** LEFT JOIN entre `Fabricantes`, `Veiculos` e `Vendas`.
 
-## Observação importante
+## Documentação das APIs
 
-Neste ambiente eu **não consegui executar `dotnet build` ou `dotnet run`**, porque o SDK do .NET não está instalado no container. A entrega foi atualizada integralmente nos arquivos-fonte, mas a validação final precisa ser feita na sua máquina com o SDK instalado.
+### Fabricantes
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Fabricantes` | - | 200 |
+| GET | `/api/Fabricantes/{id}` | `id` (int) | 200, 404 |
+| POST | `/api/Fabricantes` | body `FabricanteRequestDto` | 201, 400, 409 |
+| PUT | `/api/Fabricantes/{id}` | `id` (int), body `FabricanteRequestDto` | 200, 404, 409 |
+| DELETE | `/api/Fabricantes/{id}` | `id` (int) | 204, 404, 409 |
+
+### Veículos
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Veiculos` | - | 200 |
+| GET | `/api/Veiculos/{id}` | `id` (int) | 200, 404 |
+| POST | `/api/Veiculos` | body `VeiculoRequestDto` | 201, 400, 404, 409 |
+| PUT | `/api/Veiculos/{id}` | `id` (int), body `VeiculoRequestDto` | 200, 400, 404, 409 |
+| DELETE | `/api/Veiculos/{id}` | `id` (int) | 204, 404, 409 |
+
+### Clientes
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Clientes` | - | 200 |
+| GET | `/api/Clientes/{id}` | `id` (int) | 200, 404 |
+| POST | `/api/Clientes` | body `ClienteRequestDto` | 201, 400, 409 |
+| PUT | `/api/Clientes/{id}` | `id` (int), body `ClienteRequestDto` | 200, 404, 409 |
+| DELETE | `/api/Clientes/{id}` | `id` (int) | 204, 404, 409 |
+
+### Aluguéis
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Alugueis` | - | 200 |
+| GET | `/api/Alugueis/{id}` | `id` (int) | 200, 404 |
+| POST | `/api/Alugueis` | body `AluguelRequestDto` | 201, 400, 404, 409 |
+| PUT | `/api/Alugueis/{id}` | `id` (int), body `AluguelRequestDto` | 200, 400, 404, 409 |
+| DELETE | `/api/Alugueis/{id}` | `id` (int) | 204, 404 |
+
+### Vendas
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Vendas` | - | 200 |
+| GET | `/api/Vendas/{id}` | `id` (int) | 200, 404 |
+| POST | `/api/Vendas` | body `VendaRequestDto` | 201, 400, 404, 409 |
+| PUT | `/api/Vendas/{id}` | `id` (int), body `VendaRequestDto` | 200, 400, 404, 409 |
+| DELETE | `/api/Vendas/{id}` | `id` (int) | 204, 404 |
+
+### Filtros
+
+| Método | Rota | Parâmetros | Respostas |
+|---|---|---|---|
+| GET | `/api/Filtros/veiculos-por-fabricante` | query opcional `fabricante` | 200 |
+| GET | `/api/Filtros/alugueis-ativos-por-cliente` | query opcional `cliente` | 200 |
+| GET | `/api/Filtros/veiculos-disponiveis-sem-venda` | - | 200 |
+| GET | `/api/Filtros/clientes-resumo-transacoes` | - | 200 |
+| GET | `/api/Filtros/faturamento-por-fabricante` | - | 200 |
+
+## Testes e evidências
+
+Foi criado o projeto de testes de integração `LocadoraVendaVeiculos.Api.Tests`, com cenários para Swagger, validação e endpoints de API.
+
+Comando:
+
+```bash
+dotnet test .\LocadoraVendaVeiculos.sln
+```
+
+Resultado final executado:
+
+- total: 4
+- sucesso: 4
+- falhas: 0
+
+Evidências completas em: `ETAPA3_EVIDENCIAS.md`.
