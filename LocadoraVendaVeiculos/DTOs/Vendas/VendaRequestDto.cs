@@ -7,7 +7,7 @@ public class VendaRequestDto
     [Required(ErrorMessage = "A data da venda é obrigatória.")]
     public DateTime DataVenda { get; set; }
 
-    [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessage = "O valor da venda deve ser maior que zero.")]
+    [Range(typeof(decimal), "0.01", "999999999.99", ConvertValueInInvariantCulture = true, ParseLimitsInInvariantCulture = true, ErrorMessage = "O valor da venda deve ser maior que zero.")]
     public decimal ValorVenda { get; set; }
 
     [Required(ErrorMessage = "A forma de pagamento é obrigatória.")]

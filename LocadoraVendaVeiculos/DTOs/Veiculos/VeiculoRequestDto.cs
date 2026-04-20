@@ -18,7 +18,7 @@ public class VeiculoRequestDto : IValidatableObject
     [Range(0, int.MaxValue, ErrorMessage = "A quilometragem não pode ser negativa.")]
     public int Quilometragem { get; set; }
 
-    [Range(typeof(decimal), "0", "999999999.99", ErrorMessage = "O preço de venda deve ser maior ou igual a zero.")]
+    [Range(typeof(decimal), "0", "999999999.99", ConvertValueInInvariantCulture = true, ParseLimitsInInvariantCulture = true, ErrorMessage = "O preço de venda deve ser maior ou igual a zero.")]
     public decimal PrecoVenda { get; set; }
 
     public bool DisponivelParaLocacao { get; set; }

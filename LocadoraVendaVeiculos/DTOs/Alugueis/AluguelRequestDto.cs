@@ -18,7 +18,7 @@ public class AluguelRequestDto : IValidatableObject
     [Range(0, int.MaxValue, ErrorMessage = "A quilometragem final não pode ser negativa.")]
     public int? QuilometragemFinal { get; set; }
 
-    [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessage = "O valor da diária deve ser maior que zero.")]
+    [Range(typeof(decimal), "0.01", "999999999.99", ConvertValueInInvariantCulture = true, ParseLimitsInInvariantCulture = true, ErrorMessage = "O valor da diária deve ser maior que zero.")]
     public decimal ValorDiaria { get; set; }
 
     [Range(1, int.MaxValue, ErrorMessage = "O cliente informado é inválido.")]
