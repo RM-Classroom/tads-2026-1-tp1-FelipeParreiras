@@ -36,5 +36,7 @@ public class Veiculo
 
     public ICollection<Aluguel> Alugueis { get; set; } = new List<Aluguel>();
 
+    public ICollection<VeiculoImagem> Imagens { get; set; } = new List<VeiculoImagem>();
+
     public Venda? Venda { get; set; }
 }

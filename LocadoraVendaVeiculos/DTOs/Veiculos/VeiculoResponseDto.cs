@@ -12,4 +12,6 @@ public class VeiculoResponseDto
     public bool DisponivelParaVenda { get; set; }
     public int FabricanteId { get; set; }
     public string FabricanteNome { get; set; } = string.Empty;
+    public string? ImagemPrincipalUrl { get; set; }
+    public List<VeiculoImagemResponseDto> Imagens { get; set; } = new();
 }

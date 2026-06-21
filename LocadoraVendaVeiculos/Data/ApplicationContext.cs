@@ -15,6 +15,7 @@ public class ApplicationContext : DbContext
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Aluguel> Alugueis => Set<Aluguel>();
     public DbSet<Venda> Vendas => Set<Venda>();
+    public DbSet<VeiculoImagem> VeiculoImagens => Set<VeiculoImagem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -66,6 +67,35 @@ public class ApplicationContext : DbContext
                 .WithMany(f => f.Veiculos)
                 .HasForeignKey(e => e.FabricanteId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<VeiculoImagem>(entity =>
+        {
+            entity.ToTable("VeiculoImagens", table =>
+            {
+                table.HasCheckConstraint("CK_VeiculoImagens_TamanhoBytes", "[TamanhoBytes] > 0");
+            });
+
+            entity.HasKey(e => e.VeiculoImagemId);
+
+            entity.Property(e => e.NomeArquivo)
+                .IsRequired()
+                .HasMaxLength(260);
+
+            entity.Property(e => e.Url)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            entity.Property(e => e.ContentType)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.HasIndex(e => e.VeiculoId);
+
+            entity.HasOne(e => e.Veiculo)
+                .WithMany(v => v.Imagens)
+                .HasForeignKey(e => e.VeiculoId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Cliente>(entity =>

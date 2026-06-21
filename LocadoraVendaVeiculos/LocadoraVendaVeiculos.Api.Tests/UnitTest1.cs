@@ -73,6 +73,34 @@ public class ApiIntegrationTests : IClassFixture<TestWebApplicationFactory>
         Assert.NotEmpty(json!);
     }
 
+    [Fact]
+    public async Task GetVeiculos_ComFiltros_DeveRetornarListaFiltradaComSucesso()
+    {
+        var response = await _client.GetAsync("/api/Veiculos?busca=Ka&fabricante=Ford&status=available&disponivelParaLocacao=true&disponivelParaVenda=true&anoMinimo=2020&precoMaximo=50000");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var payload = await response.Content.ReadAsStringAsync();
+        var json = JsonNode.Parse(payload)?.AsArray();
+
+        Assert.NotNull(json);
+        Assert.NotEmpty(json!);
+    }
+
+    [Fact]
+    public async Task GetFiltroClientesResumoTransacoes_DeveRetornarComSucesso()
+    {
+        var response = await _client.GetAsync("/api/Filtros/clientes-resumo-transacoes");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var payload = await response.Content.ReadAsStringAsync();
+        var json = JsonNode.Parse(payload)?.AsArray();
+
+        Assert.NotNull(json);
+        Assert.NotEmpty(json!);
+    }
+
     private sealed class ClienteResponseTestDto
     {
         public int ClienteId { get; set; }

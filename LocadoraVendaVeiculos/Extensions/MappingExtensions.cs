@@ -44,7 +44,32 @@ public static class MappingExtensions
             DisponivelParaLocacao = veiculo.DisponivelParaLocacao,
             DisponivelParaVenda = veiculo.DisponivelParaVenda,
             FabricanteId = veiculo.FabricanteId,
-            FabricanteNome = veiculo.Fabricante?.Nome ?? string.Empty
+            FabricanteNome = veiculo.Fabricante?.Nome ?? string.Empty,
+            ImagemPrincipalUrl = veiculo.Imagens
+                .OrderByDescending(i => i.Principal)
+                .ThenBy(i => i.CriadoEm)
+                .Select(i => i.Url)
+                .FirstOrDefault(),
+            Imagens = veiculo.Imagens
+                .OrderByDescending(i => i.Principal)
+                .ThenBy(i => i.CriadoEm)
+                .Select(i => i.ToResponseDto())
+                .ToList()
+        };
+    }
+
+    public static VeiculoImagemResponseDto ToResponseDto(this VeiculoImagem imagem)
+    {
+        return new VeiculoImagemResponseDto
+        {
+            VeiculoImagemId = imagem.VeiculoImagemId,
+            VeiculoId = imagem.VeiculoId,
+            NomeArquivo = imagem.NomeArquivo,
+            Url = imagem.Url,
+            ContentType = imagem.ContentType,
+            TamanhoBytes = imagem.TamanhoBytes,
+            Principal = imagem.Principal,
+            CriadoEm = imagem.CriadoEm
         };
     }
 

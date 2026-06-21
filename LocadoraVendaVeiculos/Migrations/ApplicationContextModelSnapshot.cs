@@ -193,6 +193,51 @@ namespace LocadoraVendaVeiculos.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LocadoraVendaVeiculos.Api.Models.VeiculoImagem", b =>
+                {
+                    b.Property<int>("VeiculoImagemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VeiculoImagemId"));
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NomeArquivo")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("nvarchar(260)");
+
+                    b.Property<bool>("Principal")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("TamanhoBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("VeiculoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("VeiculoImagemId");
+
+                    b.HasIndex("VeiculoId");
+
+                    b.ToTable("VeiculoImagens", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VeiculoImagens_TamanhoBytes", "[TamanhoBytes] > 0");
+                        });
+                });
+
             modelBuilder.Entity("LocadoraVendaVeiculos.Api.Models.Venda", b =>
                 {
                     b.Property<int>("VendaId")
@@ -261,6 +306,17 @@ namespace LocadoraVendaVeiculos.Api.Migrations
                     b.Navigation("Fabricante");
                 });
 
+            modelBuilder.Entity("LocadoraVendaVeiculos.Api.Models.VeiculoImagem", b =>
+                {
+                    b.HasOne("LocadoraVendaVeiculos.Api.Models.Veiculo", "Veiculo")
+                        .WithMany("Imagens")
+                        .HasForeignKey("VeiculoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Veiculo");
+                });
+
             modelBuilder.Entity("LocadoraVendaVeiculos.Api.Models.Venda", b =>
                 {
                     b.HasOne("LocadoraVendaVeiculos.Api.Models.Cliente", "Cliente")
@@ -295,6 +351,8 @@ namespace LocadoraVendaVeiculos.Api.Migrations
             modelBuilder.Entity("LocadoraVendaVeiculos.Api.Models.Veiculo", b =>
                 {
                     b.Navigation("Alugueis");
+
+                    b.Navigation("Imagens");
 
                     b.Navigation("Venda");
                 });

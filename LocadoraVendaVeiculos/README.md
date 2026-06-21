@@ -11,6 +11,7 @@ Esta versão atende a **Etapa 2 - Implementação do Backend** e a **Etapa 3 - T
 - endpoints CRUD para `Fabricante`, `Veiculo`, `Cliente`, `Aluguel` e `Venda`;
 - validação de entrada por DTOs e Data Annotations;
 - validação de CPF e placa;
+- upload de imagens para veículos, com metadados salvos no SQL Server;
 - tratamento global de exceções com `ProblemDetails`;
 - respostas de erro padronizadas;
 - 5 filtros com joins, utilizando **INNER JOIN** e **LEFT JOIN**;
@@ -75,6 +76,16 @@ dotnet run --project .\LocadoraVendaVeiculos.Api.csproj
 - DisponivelParaLocacao
 - DisponivelParaVenda
 - FabricanteId
+
+### VeiculoImagem
+- VeiculoImagemId
+- VeiculoId
+- NomeArquivo
+- Url
+- ContentType
+- TamanhoBytes
+- Principal
+- CriadoEm
 
 ### Cliente
 - ClienteId
@@ -180,6 +191,9 @@ Parâmetro opcional:
 | POST | `/api/Veiculos` | body `VeiculoRequestDto` | 201, 400, 404, 409 |
 | PUT | `/api/Veiculos/{id}` | `id` (int), body `VeiculoRequestDto` | 200, 400, 404, 409 |
 | DELETE | `/api/Veiculos/{id}` | `id` (int) | 204, 404, 409 |
+| GET | `/api/Veiculos/{id}/imagens` | `id` (int) | 200, 404 |
+| POST | `/api/Veiculos/{id}/imagens` | `id` (int), form-data `arquivo`, `principal` | 201, 400, 404 |
+| DELETE | `/api/Veiculos/{id}/imagens/{imagemId}` | `id` (int), `imagemId` (int) | 204, 404 |
 
 ### Clientes
 

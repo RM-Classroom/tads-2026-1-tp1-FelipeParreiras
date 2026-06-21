@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/
+node_modules/
+*.user
+*.suo
+*.log
+.vs/
+.vscode/
+frontend/dist/
+frontend/node_modules/
+LocadoraVendaVeiculos/wwwroot/uploads/

@@ -139,26 +139,57 @@ public class FiltrosController : ControllerBase
     [ProducesResponseType(typeof(IEnumerable<ClienteResumoTransacoesDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<ClienteResumoTransacoesDto>>> GetClientesResumoTransacoes()
     {
-        var query =
-            from cliente in _context.Clientes.AsNoTracking()
-            join aluguel in _context.Alugueis.AsNoTracking()
-                on cliente.ClienteId equals aluguel.ClienteId into alugueisAgrupados
-            join venda in _context.Vendas.AsNoTracking()
-                on cliente.ClienteId equals venda.ClienteId into vendasAgrupadas
-            select new ClienteResumoTransacoesDto
-            {
-                ClienteId = cliente.ClienteId,
-                Nome = cliente.Nome,
-                Email = cliente.Email,
-                QuantidadeAlugueis = alugueisAgrupados.Count(),
-                QuantidadeVendas = vendasAgrupadas.Count(),
-                TotalGastoAlugueis = alugueisAgrupados.Sum(a => (decimal?)a.ValorTotal) ?? 0,
-                TotalGastoVendas = vendasAgrupadas.Sum(v => (decimal?)v.ValorVenda) ?? 0
-            };
-
-        var resultado = await query
-            .OrderBy(x => x.Nome)
+        var clientes = await _context.Clientes
+            .AsNoTracking()
+            .OrderBy(c => c.Nome)
             .ToListAsync();
+
+        var alugueis = await _context.Alugueis
+            .AsNoTracking()
+            .ToListAsync();
+
+        var vendas = await _context.Vendas
+            .AsNoTracking()
+            .ToListAsync();
+
+        var alugueisPorCliente = alugueis
+            .GroupBy(a => a.ClienteId)
+            .ToDictionary(
+                agrupado => agrupado.Key,
+                agrupado => new
+                {
+                    Quantidade = agrupado.Count(),
+                    Total = agrupado.Sum(a => a.ValorTotal)
+                });
+
+        var vendasPorCliente = vendas
+            .GroupBy(v => v.ClienteId)
+            .ToDictionary(
+                agrupado => agrupado.Key,
+                agrupado => new
+                {
+                    Quantidade = agrupado.Count(),
+                    Total = agrupado.Sum(v => v.ValorVenda)
+                });
+
+        var resultado = clientes
+            .Select(cliente =>
+            {
+                alugueisPorCliente.TryGetValue(cliente.ClienteId, out var resumoAlugueis);
+                vendasPorCliente.TryGetValue(cliente.ClienteId, out var resumoVendas);
+
+                return new ClienteResumoTransacoesDto
+                {
+                    ClienteId = cliente.ClienteId,
+                    Nome = cliente.Nome,
+                    Email = cliente.Email,
+                    QuantidadeAlugueis = resumoAlugueis?.Quantidade ?? 0,
+                    QuantidadeVendas = resumoVendas?.Quantidade ?? 0,
+                    TotalGastoAlugueis = resumoAlugueis?.Total ?? 0,
+                    TotalGastoVendas = resumoVendas?.Total ?? 0
+                };
+            })
+            .ToList();
 
         return Ok(resultado);
     }
